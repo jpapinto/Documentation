@@ -14,7 +14,7 @@ Represents a user of the system. This is an abstract class with two concrete sub
     -   `userId`: Unique identifier for the user.
     -   `name`: User's name.
     -   `email`: User's email address.
-    -   `password`: User's password.
+    -   `password`: User's password. (hash?)
 -   **Responsibilities:**
     -   Authentication and authorization.
 
@@ -23,8 +23,8 @@ Represents a user of the system. This is an abstract class with two concrete sub
 Represents an electric vehicle driver.
 
 -   **Attributes:**
-    -   `vehicle`: Vehicle details (e.g., model, license plate).
-    -   `paymentMethod`: Payment information.
+    -   `vehiclePlate`: Vehicle plate number (unique)
+    -   `paymentMethod`: Payment information. -> pay per use or subscription?
 -   **Responsibilities:**
     -   Search for charging stations.
     -   Book charging slots.
@@ -32,17 +32,17 @@ Represents an electric vehicle driver.
     -   Make payments.
     -   View charging history.
 
-### StationOperator
+### StationOperator -> **should it be like an admin for every station or a single station operator?**
 
 Represents a charging station operator.
 
 -   **Attributes:**
     -   `stationId`: Identifier for the charging station managed by the operator.
 -   **Responsibilities:**
-    -   Manage charging station availability.
-    -   Monitor station status.
-    -   Configure charging slots and pricing.
-    -   View consumption reports.
+    -   Manage charging station availability and maintenance.
+    -   Monitor daily operations.
+    -   Configure charging slots and pricing. (configure off-peak charging slots and discounts)
+    (-   View consumption reports.)
 
 ### ChargingStation
 
@@ -52,7 +52,8 @@ Represents a charging station.
     -   `stationId`: Unique identifier for the charging station.
     -   `location`: Location of the station (e.g., coordinates, address).
     -   `availability`: Current availability of the station.
-    -   `operator`: Station operator.
+    -   `costPerKWh`: Cost per kWh of charging. **(every slot has the same cost?)**
+    -   `operator`: Station operator. ??? -> depends on the decision made above
 -   **Responsibilities:**
     -   Provide information about its location and availability.
     -   Manage charging slots.
@@ -64,8 +65,9 @@ Represents a time slot for charging at a specific station.
 -   **Attributes:**
     -   `slotId`: Unique identifier for the slot.
     -   `station`: Charging station.
-    -   `startTime`: Start time of the slot.
-    -   `endTime`: End time of the slot.
+    -   `startTime`: Start time of the slot. **(shouldnt this be at charging station level?)**
+    -   `endTime`: End time of the slot.     **(shouldnt this be at charging station level?)**
+    -   `isLocked`: Indicates if the slot is locked. **(for me, unlock is literally unplugging the charger cable from the slot and plugging it to the car)**
     -   `isBooked`: Indicates if the slot is booked.
 -   **Responsibilities:**
     -   Manage booking status.
@@ -95,7 +97,7 @@ Represents a charging session.
     -   `startTime`: Session start time.
     -   `endTime`: Session end time.
     -   `energyConsumed`: Energy consumed during the session.
-    -   `cost`: Total cost of the session.
+    -   `cost`: Total cost of the session. **(stationCost*(energyConsumed/Kw))**
 -   **Responsibilities:**
     -   Track charging session details.
     -   Calculate charging cost.
@@ -128,10 +130,9 @@ Represents a payment transaction.
 
 ## Notes
 
--   This is a preliminary design and can be extended to include more attributes and methods.
 -   Consider adding classes for:
     -   **Map/Geolocation Services:** To handle location-based operations.
     -   **Notifications:** To manage notifications to users.
-    -   **CO2Footprint:** To calculate and display CO2 savings. [cite: 29]
+    -   **CO2Footprint:** To calculate and display CO2 savings. 
 -   The relationships between classes can be further defined with multiplicities and navigability.
 -   This diagram focuses on the core domain entities and does not include UI or persistence details.
