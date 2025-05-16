@@ -121,12 +121,12 @@ Represents a payment transaction.
 
 -   `EvDriver` is a subclass of `User`.
 -   `StationOperator` is a subclass of `User`.
--   `ChargingStation` is managed by a `StationOperator`.
--   `ChargingStation` has many `ChargingSlot`s.
--   `EvDriver` creates a `Booking` for a `ChargingSlot`.
--   A `ChargingSession` is associated with a `Booking` (or can be ad-hoc).
--   A `ChargingSession` has a `Payment`.
 
+-   `ChargingStation` is managed by a `StationOperator`. *(Association)*
+-   `ChargingStation` has many `ChargingSlot`s. *(Composition: A `ChargingSlot` cannot exist without its parent `ChargingStation`, and if a `ChargingStation` is deleted, all its `ChargingSlot`s are also deleted.)*
+-   `EvDriver` creates a `Booking` for a `ChargingSlot`. *(Association: One `EvDriver` can create many `Booking`s, but each `Booking` is associated with one `EvDriver`.)*
+-   A `ChargingSession` is associated with a `Booking` (or can be ad-hoc). *(Association: One `ChargingSession` can be linked to one `Booking`, but a `ChargingSession` can also exist without a `Booking`.)* 
+-   A `Booking` has a `Payment`. *(Association: One `Booking` can have one `Payment`, and one `Payment` is linked to one `Booking`.)*
 
 ## Notes
 
